@@ -1,0 +1,7 @@
+# build output (release zips are attached to releases, not committed)
+dist/
+node_modules/
+*.xpi
+*.bak
+Thumbs.db
+desktop.ini
