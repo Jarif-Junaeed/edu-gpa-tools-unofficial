@@ -406,7 +406,8 @@
     const tb = h("tbody");
     A.rows.forEach((r, i) => {
       const prev = A.rows.slice(0, i).reverse().find((x) => x.semGpa != null);
-      const d = r.semGpa != null && prev ? r.semGpa - prev.semGpa : null;
+      const d0 = r.semGpa != null && prev ? r.semGpa - prev.semGpa : null;
+      const d = d0 != null && Math.abs(d0) < 0.005 ? 0 : d0; // avoid a red "-0.00" from float rounding
       tb.append(h("tr", {},
         h("td", {}, r.sem), h("td", { class: "n" }, r.semCredits), h("td", { class: "n" }, f2(r.semGpa)),
         h("td", { class: "n " + (d == null ? "" : d >= 0 ? "g-up" : "g-down") }, d == null ? "—" : (d >= 0 ? "▲ +" : "▼ ") + d.toFixed(2)),
@@ -419,7 +420,8 @@
     const ctb = h("tbody");
     counted.forEach((c) => {
       const semRow = A.rows.find((r) => r.sem === c.sem);
-      const rel = semRow && semRow.semGpa != null ? c.p - semRow.semGpa : null;
+      const rel0 = semRow && semRow.semGpa != null ? c.p - semRow.semGpa : null;
+      const rel = rel0 != null && Math.abs(rel0) < 0.005 ? 0 : rel0;
       const bar = h("span", { class: "g-bar" });
       bar.style.width = Math.round(clamp(c.p / CFG.maxPoints, 0, 1, 0) * 120) + "px"; // CSSOM, not an inline style attribute
       ctb.append(h("tr", {},
@@ -472,17 +474,19 @@
       svg.append(s("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: "#dfe3e8" }));
       svg.append(s("text", { x: L - 10, y: y(v) + 5, "text-anchor": "end", "font-size": 14, fill: "#3b4553" }, v.toFixed(1)));
     }
+    // `above(r)`: the higher of the two values at a semester labels above its point, the lower one below,
+    // so the two labels can never land on top of each other.
     const line = (key, color, dash, above) => {
       const pts_ = rows.filter((r) => Number.isFinite(r[key]));
       if (rows.length > 1 && pts_.length === rows.length) svg.append(s("polyline", { points: rows.map((r, i) => `${x(i)},${y(r[key])}`).join(" "), fill: "none", stroke: color, "stroke-width": 3, "stroke-dasharray": dash || "none" }));
       rows.forEach((r, i) => {
         if (!Number.isFinite(r[key])) return;
         svg.append(s("circle", { cx: x(i), cy: y(r[key]), r: 5.5, fill: color, stroke: "#fff", "stroke-width": 2 }));
-        svg.append(s("text", { x: x(i), y: y(r[key]) + (above ? -14 : 24), "text-anchor": "middle", "font-size": 14, "font-weight": 700, fill: color }, r[key].toFixed(2)));
+        svg.append(s("text", { x: x(i), y: y(r[key]) + (above(r) ? -14 : 24), "text-anchor": "middle", "font-size": 14, "font-weight": 700, fill: color }, r[key].toFixed(2)));
       });
     };
-    line("cgpa", BLUE, "7 5", false);
-    line("semGpa", GREEN, "", true);
+    line("cgpa", BLUE, "7 5", (r) => r.cgpa > r.semGpa);
+    line("semGpa", GREEN, "", (r) => r.semGpa >= r.cgpa);
     rows.forEach((r, i) => svg.append(s("text", { x: x(i), y: H - 14, "text-anchor": "middle", "font-size": 14, fill: "#1d2430" }, r.sem)));
     return svg;
   }
