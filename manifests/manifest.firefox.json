@@ -7,9 +7,9 @@
     "gecko": {
       "id": "{6f1d7c0e-3b52-4a8e-9c47-2d5e8a1b4f93}",
       "strict_min_version": "140.0",
-      "gecko_android": { "strict_min_version": "142.0" },
       "data_collection_permissions": { "required": ["none"] }
-    }
+    },
+    "gecko_android": { "strict_min_version": "142.0" }
   },
   "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
   "permissions": ["storage"],

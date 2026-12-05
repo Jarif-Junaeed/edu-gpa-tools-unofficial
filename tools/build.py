@@ -75,9 +75,10 @@ def expected(target):
     m["description"] = "Unofficial, student-made what-if GPA & CGPA calculator for the EDU portal transcript. Works locally; collects no data."
     m["icons"] = ICONS
     if target == "chrome": m["minimum_chrome_version"] = "102"
-    else: m["browser_specific_settings"] = {"gecko": {"id": "{6f1d7c0e-3b52-4a8e-9c47-2d5e8a1b4f93}", "strict_min_version": "140.0",
-                                                      "gecko_android": {"strict_min_version": "142.0"},
-                                                      "data_collection_permissions": {"required": ["none"]}}}
+    else: m["browser_specific_settings"] = {  # gecko_android is a SIBLING of gecko, not nested inside it
+        "gecko": {"id": "{6f1d7c0e-3b52-4a8e-9c47-2d5e8a1b4f93}", "strict_min_version": "140.0",
+                  "data_collection_permissions": {"required": ["none"]}},
+        "gecko_android": {"strict_min_version": "142.0"}}
     return m
 
 def check_manifest(target):
