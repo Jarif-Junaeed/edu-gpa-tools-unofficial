@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "EDU GPA Tools (Unofficial)",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Unofficial, student-made what-if GPA & CGPA calculator for the EDU portal transcript. Works locally; collects no data.",
   "browser_specific_settings": {
     "gecko": {
