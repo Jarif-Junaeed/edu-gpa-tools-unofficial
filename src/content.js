@@ -461,7 +461,8 @@
 
   function chart(rows) {
     const W = 820, H = 320, L = 56, R = 30, T = 44, B = 48, M = CFG.maxPoints;
-    const x = (i) => L + (rows.length === 1 ? (W - L - R) / 2 : (i * (W - L - R)) / (rows.length - 1));
+    const P = 56; // inner padding so first/last labels never collide with the axis or get clipped
+    const x = (i) => L + P + (rows.length === 1 ? (W - L - R - 2 * P) / 2 : (i * (W - L - R - 2 * P)) / (rows.length - 1));
     const y = (v) => T + (1 - v / M) * (H - T - B);
     const NS = "http://www.w3.org/2000/svg";
     const s = (tag, a, txt) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (txt != null) e.textContent = txt; return e; };
